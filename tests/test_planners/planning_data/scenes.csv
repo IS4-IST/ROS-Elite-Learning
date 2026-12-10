@@ -1,0 +1,6 @@
+scene_id,scene_file,n_obstacles,seed,home_clearance_mm,probe_reachable_fraction,n_starts,n_goals,n_cases_straight_move_collides,obstacles
+0,test_scene_000_obj5_seed1.xml,5,1,183.7,1.0,3,3,5,"cylinder at (-192, 342, 812) mm; box at (109, -443, 716) mm; sphere at (-447, -172, 40) mm; sphere at (121, -663, 117) mm; box at (-482, -60, 752) mm"
+1,test_scene_001_obj10_seed1001.xml,10,1001,146.7,0.973,3,3,6,"box at (302, 322, 215) mm; cylinder at (-147, 826, 160) mm; cylinder at (-71, 305, 823) mm; cylinder at (527, -560, 476) mm; sphere at (-446, 70, 567) mm; sphere at (363, -167, 66) mm; cylinder at (155, -719, 71) mm; cylinder at (-504, 189, 139) mm; box at (-129, -562, 473) mm; box at (-496, -483, 89) mm"
+2,test_scene_002_obj1_seed2001.xml,1,2001,339.3,1.0,3,3,0,"box at (-526, 5, 69) mm"
+3,test_scene_003_obj4_seed3001.xml,4,3001,175.0,0.978,3,3,7,"sphere at (-648, -287, 104) mm; cylinder at (-442, -174, 618) mm; cylinder at (316, 38, 80) mm; cylinder at (-301, -85, 73) mm"
+4,test_scene_004_obj2_seed4002.xml,2,4002,182.9,0.979,3,3,0,"cylinder at (-38, -277, 99) mm; sphere at (-26, -469, 383) mm"

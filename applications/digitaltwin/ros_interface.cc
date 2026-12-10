@@ -20,6 +20,18 @@
 #include <mutex>
 #include <thread>
 
+
+#include <rclcpp/version.h>
+
+// Humble's create_service takes rmw_qos_profile_t; newer distros take rclcpp::QoS.
+#if RCLCPP_VERSION_MAJOR >= 28   // Jazzy and newer
+#define EC_SERVICES_QOS rclcpp::ServicesQoS()
+#else                            // Humble (rclcpp 16)
+#define EC_SERVICES_QOS rmw_qos_profile_services_default
+#endif
+
+
+
 using namespace std::chrono_literals;
 
 namespace twin {
@@ -141,7 +153,7 @@ RosInterface::RosInterface(Core& core, const std::vector<std::string>& cameras, 
             res->success = o.ok;
             res->message = o.message;
         },
-        rclcpp::ServicesQoS(), d.stop_group);
+        EC_SERVICES_QOS, d.stop_group);
     d.power_srv = d.node->create_service<SetBool>(
         "power",
         [&d](const std::shared_ptr<SetBool::Request> req, std::shared_ptr<SetBool::Response> res) {
@@ -151,7 +163,7 @@ RosInterface::RosInterface(Core& core, const std::vector<std::string>& cameras, 
             res->success = o.ok;
             res->message = o.message;
         },
-        rclcpp::ServicesQoS(), d.service_group);
+        EC_SERVICES_QOS, d.service_group);
     d.clear_srv = d.node->create_service<Trigger>(
         "clear_alarm",
         [&d](const std::shared_ptr<Trigger::Request>, std::shared_ptr<Trigger::Response> res) {
@@ -160,7 +172,7 @@ RosInterface::RosInterface(Core& core, const std::vector<std::string>& cameras, 
             res->success = o.ok;
             res->message = o.message;
         },
-        rclcpp::ServicesQoS(), d.service_group);
+        EC_SERVICES_QOS, d.service_group);
 
     // --- streamed joint targets (a policy, teleop) -------------------------------------------
     rclcpp::SubscriptionOptions command_options;
