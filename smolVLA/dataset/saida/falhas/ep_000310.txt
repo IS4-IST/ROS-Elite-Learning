@@ -1,0 +1,6 @@
+scene    libraries/models/scene.xml
+planner  RRTConnect, timeout 2.0 s, margin 10 mm
+start    [  -48.74,  -25.58, -156.44, -114.77,   50.89,  -51.63]
+goal     [  -56.24,  -31.17, -160.00, -111.17,   56.46,  -37.27]
+direct   blocked, first at t = 0.971 s: joint 3 at -160.00 deg is outside [-160.0, 160.0]; closest 13.7 mm
+FAILED   goal is invalid: joint 3 at -160.00 deg is outside [-160.0, 160.0]

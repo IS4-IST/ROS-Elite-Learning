@@ -1,0 +1,6 @@
+scene    libraries/models/scene.xml
+planner  RRTConnect, timeout 2.0 s, margin 10 mm
+start    [   78.14, -168.23,  159.42, -157.08,   17.98,   87.97]
+goal     [   -9.47,  -15.09,   32.43,   84.80,  -10.15,   47.01]
+direct   blocked, first at t = 6.204 s: link3 / link5: 10.0 mm (needs 10 mm); closest -46.1 mm = COLLISION
+FAILED   goal is invalid: link3 / link6: -46.1 mm (needs 10 mm)

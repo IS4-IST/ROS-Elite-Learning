@@ -1,0 +1,12 @@
+scene    libraries/models/scene.xml
+planner  RRTConnect, timeout 2.0 s, margin 10 mm
+start    [  -95.02, -121.52,  -32.09, -121.75, -102.99,   96.48]
+goal     [ -138.64,  -94.54,  -28.46,  -75.33,  144.11, -134.85]
+direct   free (a plain moveByJoint would do)
+planned  straight line (no search needed)
+  0      [  -95.02, -121.52,  -32.09, -121.75, -102.99,   96.48]
+  1      [ -138.64,  -94.54,  -28.46,  -75.33,  144.11, -134.85]
+timed    8.74 s, 1094 points at 30 deg/s, 60 deg/s^2 (estimate: the twin times it with its own limits)
+clear    closest approach 13.6 mm
+sending  2 waypoints (the twin times them) to the twin
+FAILED   motion (external): refused, the operator has not granted external control (twin: "accept external commands")

@@ -1,0 +1,6 @@
+scene    libraries/models/scene.xml
+planner  RRTConnect, timeout 2.0 s, margin 10 mm
+start    [  -48.74,  -25.58, -156.44, -114.77,   50.89,  -51.63]
+goal     [  -22.35, -147.80,    6.15,  162.70,  -88.92, -108.08]
+direct   blocked, first at t = 4.870 s: link3 / link5: 9.9 mm (needs 10 mm); closest -30.2 mm = COLLISION
+FAILED   no path found in 2.000000 s (Approximate solution)
