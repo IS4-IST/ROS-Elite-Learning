@@ -1,0 +1,42 @@
+# settings used, from /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/tests/test_planners/configs.yaml
+num_scenes: 5
+max_objects: 10
+goals_per_scene: 3
+starts_per_scene: 3
+include_home_start: true
+margin_mm: 10
+goal_cone_deg: 180
+min_free_fraction: 0.8
+probes: 100
+seed: 0
+start_id: 0
+clean: true
+models_dir: /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/libraries/models
+output_dir: planning_data
+obstacles:
+  shape_weights:
+    box: 2
+    cylinder: 2
+    sphere: 1
+  box_half_size_m:
+  - 0.03
+  - 0.12
+  cylinder_radius_m:
+  - 0.03
+  - 0.1
+  cylinder_half_height_m:
+  - 0.05
+  - 0.25
+  sphere_radius_m:
+  - 0.04
+  - 0.12
+  floating_fraction: 0.5
+  base_clearance_m: 0.22
+  min_gap_m: 0.05
+generated: '2026-12-07 12:04:57'
+notes:
+  frame: MuJoCo world frame; poses are of site 'tcp' (the flange)
+  rpy: 'fixed axes X, Y, Z: R = Rz(yaw) Ry(pitch) Rx(roll)'
+  goal joints: one collision-free IK solution per goal, closest to home
+  clearance: obstacle clearance is capped at 500 mm
+  straight_move_collides: yes = the plain joint move start->goal breaks the margin

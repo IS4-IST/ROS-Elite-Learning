@@ -1,0 +1,145 @@
+# Settings for the planner tests in tests/test_planning/.
+#
+# Each script reads its own section of this file:
+#   generate_scenes.py     -> scenes     (makes the scene files and the start/goal CSVs)
+#   benchmark_planners.py  -> benchmark  (runs every algorithm on every start/goal pair)
+#   plot_results.py        -> plots      (draws charts from a benchmark's results)
+#
+# Run them in that order, from anywhere:
+#   python3 tests/test_planning/generate_scenes.py
+#   python3 tests/test_planning/benchmark_planners.py
+#   python3 tests/test_planning/plot_results.py
+# Each also takes --config OTHER.yaml to use a different file.
+#
+# Relative paths are relative to the folder this file is in. "null" means "use the
+# default described in the comment". Units are in the key names (_mm, _m, _deg, _s).
+ 
+scenes:
+  # Number of scenes to generate.
+  num_scenes: 5
+ 
+  # Each scene gets a random number of obstacles from 1 up to this.
+  max_objects: 10
+ 
+  # Goal poses per scene: random flange poses, kept only if the arm can reach them
+  # without collision.
+  goals_per_scene: 3
+ 
+  # Start poses per scene: collision-free arm configurations the planner starts from.
+  # The benchmark runs every start against every goal of the scene.
+  starts_per_scene: 3
+ 
+  # Use the model's "home" keyframe as start 0 (it counts towards starts_per_scene).
+  include_home_start: true
+ 
+  # Clearance every moving link keeps from obstacles, the floor and its own links,
+  # as the planner's --margin. Goals and starts closer than this are rejected.
+  margin_mm: 10
+ 
+  # Goal orientation: the tool axis points within this many degrees of straight
+  # down, with a random rotation about it. 0 = exactly down, 180 = any direction.
+  goal_cone_deg: 180
+ 
+  # A scene is rejected if its obstacles block too much of the workspace: of a fixed
+  # set of probe points the arm reaches in the empty scene (ignoring those right next
+  # to an obstacle), at least this fraction must still be reachable.
+  min_free_fraction: 0.8
+ 
+  # Number of probe points for the check above.
+  probes: 100
+ 
+  # Random seed. The same seed and settings give the same scenes.
+  seed: 0
+ 
+  # Id of the first scene. Raise it to add scenes to an existing set.
+  start_id: 0
+ 
+  # Delete existing test_scene_*.xml files in models_dir before generating.
+  clean: true
+ 
+  # Folder holding scene.xml; the scenes are written there. null = the
+  # library/models folder found above this file.
+  models_dir: null
+ 
+  # Folder for the CSV files (scenes.csv, starts.csv, goals.csv, cases.csv) and a
+  # copy of these settings.
+  output_dir: planning_data
+ 
+  obstacles:
+    # Relative chance of each shape.
+    shape_weights: {box: 2, cylinder: 2, sphere: 1}
+    # Box half-extents (each axis drawn separately), min and max.
+    box_half_size_m: [0.03, 0.12]
+    # Cylinder radius and half-height, min and max.
+    cylinder_radius_m: [0.03, 0.10]
+    cylinder_half_height_m: [0.05, 0.25]
+    # Sphere radius, min and max.
+    sphere_radius_m: [0.04, 0.12]
+    # Fraction of obstacles floating in the air; the rest stand on the floor.
+    floating_fraction: 0.5
+    # No obstacle closer than this to the base axis (horizontal distance).
+    base_clearance_m: 0.22
+    # Minimum gap between the bounding spheres of two obstacles.
+    min_gap_m: 0.05
+ 
+benchmark:
+  # Runs per (scene, start, goal, algorithm). The planners are random, so repeated
+  # runs show how often they succeed and how much their paths vary.
+  runs: 10
+ 
+  # Algorithms to test (the planner's --algorithm names).
+  algorithms: [RRTConnect, RRT, RRTstar, PRM, KPIECE1, BKPIECE1]
+ 
+  # Planner options. null = not passed, so the planner's own default applies:
+  # attempts 8 (best of 8 searches), timeout 2 s (shared by the attempts),
+  # margin 10 mm. OMPL's internal settings are never changed.
+  attempts: null
+  timeout_s: 5
+  margin_mm: null
+ 
+  # A run succeeds if the planner solves it and the path ends within this many
+  # degrees of the goal in every joint.
+  goal_tolerance_deg: 1.0
+ 
+  # Two paths count as the same trajectory if, resampled to resample_points evenly
+  # spaced points along their length, no joint differs by more than this anywhere.
+  trajectory_tolerance_deg: 5.0
+  resample_points: 50
+ 
+  # Skip start/goal pairs whose straight joint move is already collision-free
+  # (the planner then returns the straight line without running any algorithm).
+  skip_direct_free: true
+ 
+  # Subsets, for quick tests. null = everything.
+  scenes: null              # list of scene ids, e.g. [0, 1, 2]
+  max_goals_per_scene: null # only goals 0..N-1 of each scene
+  max_starts_per_scene: null
+ 
+  # Folder with the CSV files from generate_scenes.py (its output_dir).
+  data_dir: planning_data
+ 
+  # Planner executable. null = build/applications/planner/planner in the project root.
+  planner: null
+ 
+  # Results folder. null = results_<date>_<time> next to this file.
+  output_dir: null
+ 
+  # Kill a planner call that runs longer than this (s).
+  process_timeout_s: 10
+
+plots:
+  # Benchmark results folder to plot. null = the newest results_* folder next to this file.
+  results_dir: null
+ 
+  # Where the charts go. null = a "plots" folder inside results_dir.
+  output_dir: null
+ 
+  # Image formats to save, e.g. [png] or [png, pdf].
+  formats: [png]
+ 
+  # Resolution of raster images.
+  dpi: 150
+ 
+  # Also open the charts in a window.
+  show: false
+ 

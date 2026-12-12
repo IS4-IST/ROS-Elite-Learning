@@ -1,3 +1,7 @@
 build/
 managed_components/
 smolVLA/smolvla/
+test/test_planners/results*
+test/test_planners/planning_data
+test/test_planners/__pycache__
+libraries/models/test_scene*.xml

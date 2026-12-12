@@ -1,0 +1,25 @@
+# settings used, from /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/tests/test_planners/configs.yaml
+runs: 10
+algorithms:
+- RRTConnect
+- RRT
+- RRTstar
+- PRM
+- KPIECE1
+- BKPIECE1
+attempts: null
+timeout_s: 5
+margin_mm: null
+goal_tolerance_deg: 1.0
+trajectory_tolerance_deg: 5.0
+resample_points: 50
+skip_direct_free: true
+scenes: null
+max_goals_per_scene: null
+max_starts_per_scene: null
+data_dir: /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/tests/test_planners/planning_data
+planner: /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/build/applications/planner/planner
+output_dir: null
+process_timeout_s: 10
+models_dir: /home/dinis/Desktop/elite_learning/ROS-Elite-Learning/libraries/models
+started: '2026-12-07 12:05:21'
