@@ -57,6 +57,31 @@ CMake looks for ROS 2 at `/opt/ros/$ROS_DISTRO`, else `/opt/ros/humble`, else
 - **Distro:** every ROS program that talks to the twin must use the same distro as the twin
   (Humble with Humble).
 
+## Python utilities
+
+`libraries/python_utilities/inverse_kinematics.py` (class `Robot`: collision-aware IK with the
+planner's collision rule) and the models in `libraries/models` install as a Python package,
+for use in your own project. It needs Python 3.11 or newer and a virtual environment:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install "git+https://github.com/IS4-IST/ROS-Elite-Learning.git"
+```
+
+```python
+from importlib.resources import files
+import mujoco
+from ros_elite_learning.inverse_kinematics import Robot
+
+scene = files("ros_elite_learning") / "models" / "scene_pillar.xml"
+robot = Robot(mujoco.MjModel.from_xml_path(str(scene)))
+q = robot.solve([0.35, 0.15, 0.35], [0, 1, 0, 0])   # joints in deg, or None
+```
+
+It installs MuJoCo 4.0.0, the same release as the C++ build, so `Robot.valid` agrees with the
+planner. From a clone, `python -m pip install .` installs it the same way. Reinstall after
+changing the file (`--force-reinstall`).
+
 ## Run
 
 ```bash
