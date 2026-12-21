@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+ 
+[project]
+name = "ros-elite-learning"
+version = "0.1.0"
+description = "Python utilities for the Elite EC66: collision-aware inverse kinematics on the robot's MuJoCo model"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco==4.0.0",
+    "numpy>=1.24",
+]
+ 
+[project.urls]
+Repository = "https://github.com/IS4-IST/ROS-Elite-Learning"
+
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+ 
+[tool.hatch.build.targets.wheel.force-include]
+"libraries/python_utilities/inverse_kinematics.py" = "ros_elite_learning/inverse_kinematics.py"
+"libraries/models" = "ros_elite_learning/models"
+ 
